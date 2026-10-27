@@ -3,15 +3,15 @@ using namespace std;
 
 int main(){
     enum Makanan {
-        NASI_PUTIH,
+        NASI_PUTIH = 3,
         NASI_GORENG,
         NASI_KUNING,
-        Tempe,
+        Tempe = 13,
         Telur,
-        Ayam
+        Ayam 
     };
     enum Makanan pesanan;
-    pesanan = Telur;
+    pesanan = NASI_KUNING;
     cout << "Pesanan anda adalah: " << pesanan << endl;
     return 0;
 }
