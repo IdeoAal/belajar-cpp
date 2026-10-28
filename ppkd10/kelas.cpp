@@ -40,4 +40,5 @@ int main(){
     
     int* memAngka = &angka;
     cout << "memori address angka: " << memAngka << endl;
+    cout << "angka: " << *memAngka << endl;
 }
