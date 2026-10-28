@@ -18,14 +18,5 @@ int main() {
     cout << animals.empty() << endl;      // 6. empty
     animals.pop();                        // 7. pop
 
-    queue<string> other;
-    other.swap(animals);                  // 8. swap
-    queue<string> salinan(other);         // 9. Copy constructor
-
-    queue<string> ketiga;
-    ketiga = other;                       // 10. Copy assignment
-
-    cout << (ketiga == other) << endl;    // 11. Operator ==
-
     return 0;
 }
