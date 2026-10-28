@@ -30,5 +30,14 @@ int main(){
     // kita isi pesan dengan telur
     pesanan = TELUR;
     // saat di tampilkan akan mengeluarkan "telur" dalam bntuk string
-    cout << MakananToString(pesanan);
+    cout << MakananToString(pesanan) << endl;
+
+    int angka = 15;
+    int& refAngka = angka;
+    cout << "angka: " << angka << endl;
+    cout << "refAngka: " << refAngka << endl;
+    cout << "memori address refAngka: " << &refAngka << endl;
+    
+    int* memAngka = &angka;
+    cout << "memori address angka: " << memAngka << endl;
 }
