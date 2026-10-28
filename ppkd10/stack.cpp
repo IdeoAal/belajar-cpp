@@ -5,7 +5,10 @@
 using namespace std;
 
 int main() {
-    stack<string> animals = stack<string>({"cat", "dog", "ant"});
+    stack<string> animals;
+    animals.push("cat");
+    animals.push("dog");
+    animals.push("ant");
 
     animals.push("bird");                 // 1. push
     animals.emplace("fish");              // 2. emplace
