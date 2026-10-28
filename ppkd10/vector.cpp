@@ -3,7 +3,7 @@
 using namespace std;
 
 void printData(vector<string> myData){
-    for(int i = 0; i <= 2; i++){
+    for(int i = 0; i < myData.size(); i++){
         cout << myData[i] << endl;
     }
 }
@@ -15,7 +15,7 @@ int main(){
 
     // animals[1] = "Elephant";
     // cout << animals[1] << endl;
-    
+
     // animals.at(2) = "Horse";
     // cout << animals.at(2) << endl;
     vector<string> animals = {"Cat", "Dog", "Ant"};
