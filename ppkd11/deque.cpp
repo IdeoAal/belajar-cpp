@@ -5,15 +5,15 @@ using namespace std;
 int main(){
     deque<string> phoneticAlphabet = {"Bravo", "Delta", "Alpha", "Bravo","Charlie", "Alpha"};
 
-    deque<string>::iterator it;
-    for (it = phoneticAlphabet.begin(); it != phoneticAlphabet.end(); ++it){
-        cout << *it << "\n";
+    deque<string>::iterator dit;
+    for (dit = phoneticAlphabet.begin(); dit != phoneticAlphabet.end(); ++dit){
+        cout << *dit << "\n";
     }
 
     cout << endl;
 
-    deque<string>::reverse_iterator rit;
-    for(rit = phoneticAlphabet.rbegin(); rit != phoneticAlphabet.rend(); ++rit){
-        cout << *rit << "\n";
+    deque<string>::reverse_iterator drit;
+    for(drit = phoneticAlphabet.rbegin(); drit != phoneticAlphabet.rend(); ++drit){
+        cout << *drit << "\n";
     }
 }
