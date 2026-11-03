@@ -4,7 +4,7 @@ using namespace std;
 
 int main(){
 
-    set<string> phoneticAlphabet = {"Bravo", "Delta", "Alpha", "Bravo", "Charlie", "Alpha"};
+    set<string> phoneticAlphabet = {"Bravo", "Delta", "Alpha", "Bravo","Charlie", "Alpha"};
 
     for (string p : phoneticAlphabet){
         cout << p << "\n";
