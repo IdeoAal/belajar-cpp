@@ -55,7 +55,7 @@ string encrypt(string inputText, int shiftChar = 2) {
 
                 char newCh;
                 // newCh untuk menyimpan char baru setelah enkripsi
-                if (isupper(ch)) {
+                if (ch >= 'A' && ch <= 'Z') {
                 // kita cek apakah char adalah huruf besar atau kecil
                 newCh = 'A' + newIndex;
                 // Jika kapital, hasilnya juga harus kapital
@@ -96,7 +96,7 @@ string decrypt(string inputText, int shiftChar = 2) {
             // modulo 26 agar index tetap di rentang 0-25
             char newCh;
 
-            if (isupper(ch)) {
+            if (ch >= 'A' && ch <= 'Z') {
                 newCh = 'A' + newIndex;
             }
             else {

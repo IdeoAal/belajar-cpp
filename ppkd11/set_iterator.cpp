@@ -10,9 +10,11 @@ int main(){
         cout << *it << "\n";
     }
 
+    cout << endl;
+
     set<string>::reverse_iterator rit;
     for(rit = phoneticAlphabet.rbegin(); rit != phoneticAlphabet.rend(); ++rit){
         cout << *rit << "\n";
     }
-
+    cout << endl;
 }
