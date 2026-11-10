@@ -18,6 +18,7 @@ void initiateVariable(){
 string encrypt(string inputText, int shiftChar = 2){
     string outputText = "";
     for (char ch : inputText){
+        // disini loop untuk setiap char dalam inputText
         if(charToInt.count(ch) == 1){
             int oldIndex = charToInt[ch];
             int newIndex = (charToInt[ch] + shiftChar);

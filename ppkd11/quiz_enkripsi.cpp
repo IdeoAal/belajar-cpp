@@ -2,7 +2,6 @@
 #include <vector>
 #include <map>
 using namespace std;
-#include <cctype>
 
 // kita buat vector dengan tipe char untuk menyimpan alfabet
 vector <char> alphabet;
@@ -17,21 +16,27 @@ void initiateVariabel(){
     for (char ch = 'a'; ch <= 'z'; ch++){
         alphabet.push_back(ch);
         // pushback untuk menyimpan alfabet ke dalam vector
+        // pushback ini akan berurutan
+        // jadi a index 0, b index 1, c index 2, dst
         charToInt[ch] = index;
         // kita isi map dengan key char sesuai dengan value index
         index++;
-        // setiap loop index akan bertambah 1, sehingga A=0, B=1, C=2, dst
+        // setiap loop index akan bertambah 1
     }
 
     index = 0;
     //kita buat index jadi 0 lagi agar A besar punya value 0, dan seterusnya
+    // ini tidak menimpa yang non kapital, karena key nya lah yang beda
+    // jadi tetep bisa disimpan walau valuenya sama
     for (char ch = 'A'; ch <= 'Z'; ++ch) {
         alphabet.push_back(ch);
         // pushback untuk menyimpan alfabet ke dalam vector
+        // pushback ini akan berurutan
+        // jadi a index 0, b index 1, c index 2, dst
         charToInt[ch] = index;
         // kita isi map dengan key char sesuai dengan value index
         index++;
-        // setiap loop index akan bertambah 1, sehingga A=0, B=1, C=2, dst
+        // setiap loop index akan bertambah 1
     }
 }
 
@@ -44,6 +49,9 @@ string encrypt(string inputText, int shiftChar = 2) {
         // disini loop untuk setiap char dalam inputText
             if (charToInt.count(ch) == 1){
             // jika char adalah alphabet, maka kita lakukan enkripsi
+            // count adalah fungsi untuk mengecek apakah char ada di map atau tidak
+            // jika ada, maka count akan mengembalikan 1,
+            // jika tidak ada maka count akan mengembalikan 0
                 int oldIndex = charToInt[ch];
                 // old index untuk menyimpan index lama dari char
                 int newIndex = (oldIndex + shiftChar) % 26;
@@ -86,45 +94,66 @@ string decrypt(string inputText, int shiftChar = 2) {
     // disini loop untuk setiap char dalam inputText
         if (charToInt.count(ch) == 1) {
         // jika char adalah alphabet, maka kita lakukan enkripsi
+        // count adalah fungsi untuk mengecek apakah char ada di map atau tidak
+        // jika ada, maka count akan mengembalikan 1,
+        // jika tidak ada maka count akan mengembalikan 0
             int oldIndex = charToInt[ch];
             // old index untuk menyimpan index lama dari char
 
             int newIndex = (oldIndex - shiftChar + 26) % 26;
-            //  untuk dekripsi kita harus geser kekiri seuai shiftchar
+            // untuk dekripsi kita harus geser kekiri seuai shiftchar
             // maka dilakukan operaasi pengurangan
             // ditambah 26 agar tidaknegatif hasilnya
             // modulo 26 agar index tetap di rentang 0-25
             char newCh;
-
+            // newCh untuk menyimpan char baru setelah dekripsi
             if (ch >= 'A' && ch <= 'Z') {
+            // kita cek apakah char adalah huruf besar atau kecil
                 newCh = 'A' + newIndex;
+                // jika kapital, hasilnya juga harus kapital
             }
             else {
+            // jika nonkapital, hasilnya tetap nonkapital
                 newCh = 'a' + newIndex;
             }
 
             outputText += newCh;
+            // hasil dekripsi ditambahkan ke outputText
         }
         else {
             outputText += ch;
+            // yang tidak didekripsi tetap ditambahkan ke outputText
         }
     }
-
     return outputText;
+    // kita return outputText sebagai hasil dekripsi
 }
 
 int main(){
     initiateVariabel();
+    // kita panggil fungsi initiateVariabel untuk mengisi vector dan map dengan alfabet
+
     string inputText;
+    // kita buat string kosong untuk menampung input teks dari user
     cout << "Masukan Teks untuk dienkripsi: ";
+    // kita minta user untuk memasukan teks yang akan dienkripsi
     getline(cin, inputText);
+    // kita gunakan getline agar bisa membaca spasi
+    // kemudian inputan user disimpan ke dalam inputText
     string encryptedText = encrypt(inputText);
+    // kita panggil fungsi encrypt untuk mengenkripsi inputText
     cout << "Hasil Enkripsi: " << encryptedText << endl;
+    // kita tampilkan hasil enkripsi ke layar
 
     cout << "Masukan Teks untuk didekripsi: ";
+    // kita minta user untuk memasukan teks yang akan didekripsi
     getline(cin, inputText);
+    // kita gunakan getline agar bisa membaca spasi
+    // kemudian inputan user disimpan ke dalam inputText
     string decryptedText = decrypt(inputText);
+    // kita panggil fungsi decrypt untuk mendekripsi inputText
     cout << "Hasil Dekripsi: " << decryptedText << endl;
+    // kita tampilkan hasil dekripsi ke layar
 
     return 0;
 }
