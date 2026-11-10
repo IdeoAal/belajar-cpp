@@ -6,5 +6,4 @@ int main(){
     int penyebut = 5;
     int hasil = pembilang/penyebut;
     cout << "Hasil: " << hasil << endl;
-
 }
